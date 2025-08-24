@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    
+<head>
+    <title>Simple Form Validation</title>
+</head>
+
+<body>
+    <h2>Registration Form</h2>
+    <form id="myForm">
+
+        <label> Name: </label>
+        <input type="text" id="name"><br><br>
+
+        <label> Email: </label>
+        <input type="text" id="email"><br><br>
+
+
+        <label> Password </label>
+        <input type="password" id="Password"><br><br>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <p id="error" style="color: red;"></p>
+
+    <script>
+        document.getElementById("myForm").addEventListener("submit", function (event) {
+            event.preventDefault()
+
+            let name = document.getElementById("name").value.trim()
+            let email = document.getElementById("email").value.trim()
+            let password = document.getElementById("password").value.trim()
+            let errorMsg = "";
+
+            if (name === "") {
+                errorMsg = "Name cannot be empty.";
+        } else if (!email.includes("@")) {
+            errorMsg = "Please enter a valid email.";
+        } else if (password.lenght < 6) {
+            errorMsg = "Password must be at least 6 characters"
+        }
+
+        if (errorMsg) {
+            document.getElementById("error").textContext = errorMsg;
+        } else {
+            document.getElementById("error").textContext = "";
+            alert("Form submitted succesfully!");
+        }
+    });
+    </script>
+</body>
+
+</html>
